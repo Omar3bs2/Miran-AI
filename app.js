@@ -114,7 +114,7 @@ async function translateBatchArEn(list){
   cur.push(s);len+=(cur.length>1?sep.length:0)+s.length
  }
  if(cur.length)batches.push(cur)
- for(const b of batches){
+ const runBatch=async b=>{
   try{
    const out=await translateText(b.join(sep),'ar','en')
    const parts=out.split(/\s*@+\s*/).map(x=>x.trim())
@@ -123,6 +123,9 @@ async function translateBatchArEn(list){
     await Promise.all(b.map(async src=>{try{const o=await translateText(src,'ar','en');if(o)enCache[src]=o}catch{}}))
    }
   }catch{}
+ }
+ for(let i=0;i<batches.length;i+=4){
+  await Promise.all(batches.slice(i,i+4).map(runBatch))
  }
  saveEn()
 }
@@ -164,6 +167,7 @@ async function togglePageTranslate(){
  st.lang=isEn()?'ar':'en'
  save()
  enRun++;enBusy=false
+ if(isEn()){trOpen=false;trErr=''}
  renderRaw()
  if(!isEn()){
   document.documentElement.lang='ar'
@@ -430,7 +434,7 @@ function renderGuideCard(l){
  const prev=keys[idx-1],next=keys[idx+1]
  const secs=g.sections.map((s,i)=>'<section class="guide-sec"><h3><span class="sec-num">'+(i+1)+'</span>'+s.h+'</h3>'+(s.p||[]).map(t=>'<p>'+t+'</p>').join('')+(s.list?'<ul class="guide-list">'+s.list.map(li=>'<li>'+li+'</li>').join('')+'</ul>':'')+(s.table?'<div class="guide-table-wrap"><table class="guide-table"><thead><tr>'+s.table.head.map(th=>'<th>'+th+'</th>').join('')+'</tr></thead><tbody>'+s.table.rows.map(row=>'<tr>'+row.map(td=>'<td>'+td+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>':'')+(s.code?'<pre dir="ltr">'+esc(s.code)+'</pre>':'')+'</section>').join('')
  const traps=g.traps?.length?'<section class="guide-traps"><h3>'+icon('lamp',19)+'أهم تريكات وفخوخ الامتحان</h3><ul>'+g.traps.map(t=>'<li>'+t+'</li>').join('')+'</ul></section>':''
- return '<article class="card guide-card" id="guideCard"><div class="guide-head"><div><div class="guide-eyebrow"><b dir="ltr">L'+l+'</b><span dir="ltr">'+esc(g.en)+'</span></div><h2>'+esc(g.title)+'</h2><div class="muted guide-meta">'+qCount+' سؤال ('+mcCount+' اختياري · '+esCount+' مقالي)</div></div><div class="flex">'+button('lesson:'+l,'حل أسئلة المحاضرة','primary','book')+(l==3?button('compare','الزيارة والمسار','soft','target'):'')+(l==7?button('logic','تدريب CNF','soft','pen'):'')+'</div></div><div class="guide-tldr"><strong>الفكرة ببساطة:</strong> '+g.tldr+'</div>'+secs+traps+'<div class="qfooter guide-foot">'+button('guide:'+prev,prev?'المحاضرة السابقة (L'+prev+')':'السابقة','outline','',prev?'':'disabled')+button('lesson:'+l,'جرّب '+qCount+' سؤال','soft','book')+button('guide:'+next,next?'المحاضرة التالية (L'+next+')':'النهاية','primary','',next?'':'disabled')+'</div></article>'
+ return '<article class="card guide-card" id="guideCard"><div class="guide-head"><div><div class="guide-eyebrow"><b dir="ltr">L'+l+'</b><span dir="ltr">'+esc(g.en)+'</span></div><h2 dir="auto">'+esc(g.title)+'</h2><div class="muted guide-meta">'+qCount+' سؤال ('+mcCount+' اختياري · '+esCount+' مقالي)</div></div><div class="flex">'+button('lesson:'+l,'حل أسئلة المحاضرة','primary','book')+(l==3?button('compare','الزيارة والمسار','soft','target'):'')+(l==7?button('logic','تدريب CNF','soft','pen'):'')+'</div></div><div class="guide-tldr" dir="auto"><strong>الفكرة ببساطة:</strong> '+g.tldr+'</div>'+secs+traps+'<div class="qfooter guide-foot">'+button('guide:'+prev,prev?'المحاضرة السابقة (L'+prev+')':'السابقة','outline','',prev?'':'disabled')+button('lesson:'+l,'جرّب '+qCount+' سؤال','soft','book')+button('guide:'+next,next?'المحاضرة التالية (L'+next+')':'النهاية','primary','',next?'':'disabled')+'</div></article>'
 }
 function notesPage(){
  const keys=Object.keys(GUIDE).map(Number)

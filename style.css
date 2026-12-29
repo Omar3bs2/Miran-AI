@@ -47,7 +47,8 @@ aside{display:grid;gap:17px;min-width:0}
 label{display:block;font-size:.9rem;font-weight:600;margin:13px 0 6px}
 .select{position:relative;min-width:0}.select svg{position:absolute;left:12px;top:calc(50% - 8px);pointer-events:none;color:var(--muted)}
 select,input,textarea{width:100%;border:1px solid var(--border);border-radius:11px;padding:8px 12px;background:var(--paper);line-height:1.75;min-height:45px}
-select{padding-left:34px;appearance:none;font-size:.91rem;text-overflow:ellipsis;white-space:nowrap;font-weight:500}
+select{padding-left:34px;-webkit-appearance:none;-moz-appearance:none;appearance:none;background-image:none;font-size:.91rem;text-overflow:ellipsis;white-space:nowrap;font-weight:500}
+select::-ms-expand{display:none}
 .toggleRow{display:flex;align-items:center;gap:8px;font-size:.925rem;margin-top:20px}
 .toggleRow svg{color:var(--muted);order:-2}
 .toggle{background:#c9cddd;border-radius:18px;width:38px;padding:3px;order:2;margin-right:auto}
@@ -181,8 +182,8 @@ dialog:has(.fig){width:min(96vw,1080px)}dialog .graph{width:100%;min-width:640px
 @keyframes miranSpin{to{transform:rotate(360deg)}}
 
 /* Dua footer */
-.dua-footer{display:grid;gap:12px;margin:26px 0 34px;padding:16px 20px;border-radius:20px;border:1px solid var(--border);background:linear-gradient(115deg,var(--paper) 0%,var(--brandwash) 100%);box-shadow:var(--shadow)}
-.dua-pill{display:flex;align-items:center;gap:11px;width:100%;justify-content:space-between;text-align:right;padding:13px 16px;border-radius:14px;background:var(--paper);border:1px solid #8d74ea35;color:var(--ink);font-size:.95rem;font-weight:500;line-height:1.75;transition:border-color .18s,background .18s}
+.dua-footer{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;margin:26px 0 34px;padding:16px 20px;border-radius:20px;border:1px solid var(--border);background:linear-gradient(115deg,var(--paper) 0%,var(--brandwash) 100%);box-shadow:var(--shadow)}
+.dua-pill{display:flex;align-items:center;gap:11px;width:100%;max-width:none;justify-content:space-between;text-align:right;padding:13px 16px;border-radius:14px;background:var(--paper);border:1px solid #8d74ea35;color:var(--ink);font-size:.95rem;font-weight:500;line-height:1.75;transition:border-color .18s,background .18s}
 .dua-pill:hover{border-color:var(--brand);background:var(--wash)}
 .dua-pill .dua-ic{font-size:1.18rem;flex:none}
 .dua-pill .dua-txt{flex:1;min-width:0}
@@ -200,7 +201,8 @@ dialog:has(.fig){width:min(96vw,1080px)}dialog .graph{width:100%;min-width:640px
 
 /* Full lecture explanations guide */
 .guide-mode{max-width:440px;margin:0 0 18px}
-.lec-pills{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 10px;margin-bottom:14px;scrollbar-width:thin;height:auto}
+.lec-pills{display:flex;flex-wrap:wrap;gap:8px;padding:2px 0 6px;margin-bottom:16px;height:auto}
+@media(max-width:620px){.lec-pills{flex-wrap:nowrap;overflow-x:auto;padding-bottom:10px;scrollbar-width:thin}}
 .lec-pill{display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border-radius:13px;border:1px solid var(--border);background:var(--paper);color:var(--muted);font-size:.88rem;font-weight:600;white-space:nowrap;flex:none;transition:border-color .16s,background .16s,color .16s}
 .lec-pill b{display:grid;place-items:center;min-width:28px;height:24px;padding:0 6px;border-radius:7px;background:var(--wash);color:var(--ink);font:700 .8rem Arial}
 .lec-pill:hover{border-color:#ab96f3;color:var(--brand)}

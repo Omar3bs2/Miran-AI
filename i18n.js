@@ -177,7 +177,81 @@ const UI_AR_EN = {
  'أرشيف الفاينل': 'Final Archive',
  'الامتحانات حسب الدكتور': 'Exams by Instructor',
  'تم التحويل إلى الإنجليزية': 'Switched to English',
- 'تم الرجوع للعربية': 'Switched to Arabic'
+ 'تم الرجوع للعربية': 'Switched to Arabic',
+ 'اختصار: T': 'Shortcut: T',
+ 'اضغط لتغيير الدعوة': 'Click for another prayer',
+ 'ميد سايبر · نوفمبر 2026 · د. نهى يحيى': 'Midterm Cyber · Nov 2026 · Dr. Noha Yehia',
+ 'فاينل خريف 2025 · مراجعة د. نهى': 'Final Fall 2025 · Dr. Noha Review',
+ 'فاينل يونيو 2026 · د. نهى يحيى': 'Final Jun 2026 · Dr. Noha Yehia',
+ 'ميد سايبر · أبريل 2026 · د. نهى يحيى': 'Midterm Cyber · Apr 2026 · Dr. Noha Yehia',
+ 'ميد ميديكال · نوفمبر 2025 · د. نهى يحيى': 'Midterm Medical · Nov 2025 · Dr. Noha Yehia',
+ 'فاينل يناير 2025 · جامعة بني سويف': 'Final Jan 2025 · BSU',
+ 'ميد نوفمبر 2024 · جامعة بني سويف': 'Midterm Nov 2024 · BSU',
+ 'شيت المراجعة · 61 صفحة': 'Review Sheet · 61 pages',
+ 'أسئلة واضع شيت المراجعة': 'Review Sheet Author Questions',
+ 'تدريب الطلاب · الجزء الثاني': 'Student Practice · Part 2',
+ 'تدريب الطلاب · الجزء الأول': 'Student Practice · Part 1',
+ 'كويز البحث والوكلاء والألعاب': 'Quiz: Search, Agents & Games',
+ 'بنك المحاضرة الثانية': 'Lecture 2 Question Bank',
+ 'شيت 1 · د. نهى': 'Sheet 1 · Dr. Noha',
+ 'شيت 2 · د. نهى': 'Sheet 2 · Dr. Noha',
+ 'شيت 3 · د. نهى': 'Sheet 3 · Dr. Noha',
+ 'مثال من المحاضرة': 'Lecture Example',
+ 'تدريب إضافي · إعداد ChatGPT': 'Extra Practice · ChatGPT',
+ 'صياغة الشيت من Sanfoundry': 'Sheet wording from Sanfoundry',
+ 'فاينل سايبر · يونيو 2024 · د. صافينار': 'Final Cyber · Jun 2024 · Dr. Safinar',
+ 'فاينل علوم · يناير 2024 · د. صافينار': 'Final Science · Jan 2024 · Dr. Safinar',
+ 'فاينل ميديكال · يناير 2024 · د. صافينار': 'Final Medical · Jan 2024 · Dr. Safinar',
+ 'ميد 2 أبريل 2024 · د. صافينار': 'Midterm Apr 2, 2024 · Dr. Safinar',
+ 'ميد 4 أبريل 2024 · د. أحمد النجار': 'Midterm Apr 4, 2024 · Dr. Ahmed El-Naggar',
+ 'ميد ميديكال · 4 ديسمبر 2023': 'Midterm Medical · Dec 4, 2023',
+ 'ميد أبريل 2023 · د. أحمد النجار': 'Midterm Apr 2023 · Dr. Ahmed El-Naggar',
+ 'فاينل NUB · 2022–2023 · د. أحمد النجار': 'Final NUB · 2022–2023 · Dr. Ahmed El-Naggar',
+ 'فاينل علوم · يناير 2023 · د. أحمد النجار': 'Final Science · Jan 2023 · Dr. Ahmed El-Naggar',
+ 'إعادة بناء من ChatGPT على رسم علوم 2024': 'Reconstructed via ChatGPT on Science 2024 graph',
+ 'ميد سايبر · 19 نوفمبر 2026': 'Midterm Cyber · Nov 19, 2026',
+ 'الورقة كاملة من السؤال 1 إلى 30.': 'Full paper, Q1 to Q30.',
+ 'فاينل · 3 يونيو 2026': 'Final · Jun 3, 2026',
+ 'الصفحات المتاحة من 1 إلى 4 من أصل 6.': 'Available pages 1–4 of 6.',
+ 'ميد سايبر · 20 أبريل 2026': 'Midterm Cyber · Apr 20, 2026',
+ 'استبعدنا أسئلة المحاضرة الخامسة 27–29.': 'Excluded L5 questions (27–29).',
+ 'ميد ميديكال · 24 نوفمبر 2025': 'Midterm Medical · Nov 24, 2025',
+ 'بعد 18 هتلاقي 22 مباشرة زي التسجيل.': 'Jumps from Q18 to Q22 as in the recording.',
+ 'فاينل سايبر · 5 يونيو 2024': 'Final Cyber · Jun 5, 2024',
+ 'الصفحة الثالثة ناقصة. آخر 13 سؤال تدريب معاد بناؤه.': 'Page 3 missing. Last 13 Qs are reconstructed practice.',
+ 'ميد · 2 أبريل 2024': 'Midterm · Apr 2, 2024',
+ 'أسئلة الوكلاء والبحث.': 'Agents & search questions.',
+ 'فاينل علوم · 20 يناير 2024': 'Final Science · Jan 20, 2024',
+ 'في القطع ابدأ من اليمين.': 'Alpha-Beta pruning starts right-to-left.',
+ 'فاينل ميديكال · 13 يناير 2024': 'Final Medical · Jan 13, 2024',
+ 'فيه سؤال شجرة، وUCS وA*.': 'Includes a game tree, UCS, and A*.',
+ 'ميد · 4 أبريل 2024': 'Midterm · Apr 4, 2024',
+ 'قارن الزيارة بالمسار في DFS.': 'Compare visit order vs path in DFS.',
+ 'ميد · 4 أبريل 2023': 'Midterm · Apr 4, 2023',
+ 'Minimax وKNN وتدريب إضافي على Entropy.': 'Minimax, KNN, and extra Entropy practice.',
+ 'فاينل علوم · 23 يناير 2023': 'Final Science · Jan 23, 2023',
+ 'أسئلة نظرية ومسائل على KNN وA*.': 'Theory plus KNN and A* problems.',
+ 'فاينل NUB · 2022–2023': 'Final NUB · 2022–2023',
+ 'الهدف في رسم البحث هو J.': 'Goal node in the search graph is J.',
+ 'فاينل · 12 يناير 2025': 'Final · Jan 12, 2025',
+ 'يشمل CNF وResolution ومصفوفة الالتباس.': 'Includes CNF, Resolution & confusion matrix.',
+ 'ميد · 27 نوفمبر 2024': 'Midterm · Nov 27, 2024',
+ 'مسائل مقالية على PEAS والبحث والألعاب.': 'Essay problems on PEAS, search & games.',
+ 'استبعدنا سؤال MRV من المحاضرة الخامسة.': 'Excluded L5 MRV question.',
+ 'فرق سريع': 'Quick note',
+ 'الشطرنج Fully · التاكسي والبوكر Partially': 'Chess: Fully · Taxi & Poker: Partially',
+ 'اللهم لا سهل إلا ما جعلته سهلًا، وأنت تجعل الحزن إذا شئت سهلًا': 'O Allah, nothing is easy except what You make easy, and You make difficulty easy if You will.',
+ 'اللهم افتح علينا فتوح العارفين، وارزقنا فهم النبيين وحفظ المرسلين': 'O Allah, open for us the understanding of the wise and grant us clarity and memory.',
+ 'اللهم علّمنا ما ينفعنا وانفعنا بما علّمتنا، ولا تُضيّع لنا تعبًا ولا سهرًا': 'O Allah, teach us what benefits us, benefit us with what we learn, and reward every hour of effort.',
+ 'اللهم إني أستودعك ما قرأت وما حفظت وما تعلّمت، فردّه إليّ عند حاجتي إليه': 'O Allah, I entrust to You what I read and learned; return it to me when I need it most.',
+ 'اللهم ارزقنا صفاء الذهن، وسرعة الفهم، وثبات الحفظ، وحسن الإجابة': 'O Allah, grant us a clear mind, quick comprehension, firm memory, and sound answers.',
+ 'اللهم بارك في وقتنا وجهدنا، واجعل كل ساعة مذاكرة في ميزان حسناتنا': 'O Allah, bless our time and effort and make every hour of study count for good.',
+ 'ربِّ اشرح لي صدري، ويسّر لي أمري، واحلل عقدةً من لساني يفقهوا قولي': 'My Lord, expand my chest, ease my task, and grant clarity to my words.',
+ 'اللهم وفّقنا في امتحاناتنا، واهدنا للصواب، ولا تكلنا إلى أنفسنا طرفة عين': 'O Allah, guide us to success in our exams and lead us always to the right answer.',
+ 'اللهم ارزقنا الدرجات العالية في الدنيا والآخرة، وقرّ أعيننا بالنجاح': 'O Allah, grant us high grades in this life and the next, and delight us with success.',
+ 'اللهم اجعل هذا العمل خالصًا لوجهك الكريم، ونافعًا لكل من يذاكر منه': 'O Allah, make this work sincere and beneficial to everyone studying from it.',
+ 'دعوة بظهر الغيب: ربّنا يسّر لعمر ولكل زمايله، وارزقهم التوفيق والستر والرضا': 'A quiet prayer: ease the path for Omar and all his classmates, granting them success and peace.',
+ 'يا حي يا قيّوم برحمتك نستغيث، أصلح لنا شأننا كله ووفّقنا لما تحب وترضى': 'O Ever-Living, Sustainer, in Your mercy we seek relief; set right all our affairs and grant us success.'
 };
 
 function mapDynamicArEn(s) {
@@ -202,8 +276,13 @@ function mapDynamicArEn(s) {
  if ((m = t.match(/^المحاضرة السابقة\s+\((L\d+)\)$/))) return s.replace(t, 'Previous (' + m[1] + ')');
  if ((m = t.match(/^المحاضرة التالية\s+\((L\d+)\)$/))) return s.replace(t, 'Next (' + m[1] + ')');
  if ((m = t.match(/^دعوة\s+(\d+\/\d+)\s*·\s*اضغط للتغيير$/))) return s.replace(t, 'Prayer ' + m[1] + ' · Click for next');
+ if ((m = t.match(/^ورق\s+(.+?)\s*\((\d+)\)$/))) return s.replace(t, (UI_AR_EN[m[1]] || m[1]) + ' papers (' + m[2] + ')');
+ if ((m = t.match(/^(.+?)\s*\((\d+)\)$/))) {
+  const tr = UI_AR_EN[m[1].trim()];
+  if (tr) return s.replace(t, tr + ' (' + m[2] + ')');
+ }
  if ((m = t.match(/^ورق\s+(.+)$/))) return s.replace(t, (UI_AR_EN[m[1]] || m[1]) + ' papers');
  if ((m = t.match(/^·\s*الصح\s+([A-E])$/))) return s.replace(t, '· Correct: ' + m[1]);
- if ((m = t.match(/^50 درجة\s*·\s*25 اختياري و25 مقالي$/))) return s.replace(t, '50 pts · 25 MCQs & 25 Essays');
+ if ((m = t.match(/^50 درجة\s*·\s*25 اختياري و25 مقالي$/))) return s.replace(t, '50 pts · 25 pts MCQs & 25 pts Essays');
  return null;
 }
