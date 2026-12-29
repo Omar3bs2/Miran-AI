@@ -24,9 +24,7 @@ const paths={
  target:'M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0M17 12a5 5 0 1 1-10 0 5 5 0 0 1 10 0M12 12h.1',
  globe:'M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20ZM2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10Z',
  loader:'M12 2v4m0 12v4M4.9 4.9l2.8 2.8m8.6 8.6 2.8 2.8M2 12h4m12 0h4M4.9 19.1l2.8-2.8m8.6-8.6 2.8-2.8',
- share:'M4 12v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7M16 6l-4-4-4 4M12 2v13',
- download:'M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3',
- upload:'M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12'
+ share:'M4 12v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7M16 6l-4-4-4 4M12 2v13'
 }
 function icon(n,sz=20){return '<svg aria-hidden="true" width="'+sz+'" height="'+sz+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="'+paths[n]+'"/></svg>'}
 const esc=s=>String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
@@ -35,7 +33,15 @@ const duas=[
  'اللهم لا سهل إلا ما جعلته سهلًا، وأنت تجعل الحزن إذا شئت سهلًا',
  'اللهم افتح علينا فتوح العارفين، وارزقنا فهم النبيين وحفظ المرسلين',
  'اللهم علّمنا ما ينفعنا وانفعنا بما علّمتنا، ولا تُضيّع لنا تعبًا ولا سهرًا',
- 'دعوة بظهر الغيب: ربّنا يسّر لعمر ولكل زمايله، وارزقهم التوفيق والستر والدرجات العالية'
+ 'اللهم إني أستودعك ما قرأت وما حفظت وما تعلّمت، فردّه إليّ عند حاجتي إليه',
+ 'اللهم ارزقنا صفاء الذهن، وسرعة الفهم، وثبات الحفظ، وحسن الإجابة',
+ 'اللهم بارك في وقتنا وجهدنا، واجعل كل ساعة مذاكرة في ميزان حسناتنا',
+ 'ربِّ اشرح لي صدري، ويسّر لي أمري، واحلل عقدةً من لساني يفقهوا قولي',
+ 'اللهم وفّقنا في امتحاناتنا، واهدنا للصواب، ولا تكلنا إلى أنفسنا طرفة عين',
+ 'اللهم ارزقنا الدرجات العالية في الدنيا والآخرة، وقرّ أعيننا بالنجاح',
+ 'اللهم اجعل هذا العمل خالصًا لوجهك الكريم، ونافعًا لكل من يذاكر منه',
+ 'دعوة بظهر الغيب: ربّنا يسّر لعمر ولكل زمايله، وارزقهم التوفيق والستر والرضا',
+ 'يا حي يا قيّوم برحمتك نستغيث، أصلح لنا شأننا كله ووفّقنا لما تحب وترضى'
 ]
 const omarLogo=(sz=40)=>'<svg viewBox="0 0 40 40" width="'+sz+'" height="'+sz+'" aria-hidden="true"><defs><linearGradient id="og'+sz+'" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#7c57f2"/><stop offset="1" stop-color="#5330c9"/></linearGradient></defs><rect x="1" y="1" width="38" height="38" rx="12" fill="url(#og'+sz+')"/><rect x="3" y="3" width="34" height="34" rx="10" fill="none" stroke="#ffffff33" stroke-width="1"/><text x="20" y="25.5" text-anchor="middle" fill="#fff" font-size="20" font-weight="800" font-family="Arabic,Arial,sans-serif">ع</text><circle cx="31" cy="9" r="3.4" fill="#74e3c0" stroke="#5a36d1" stroke-width="1.4"/></svg>'
 const nav={practice:['book','بنك الأسئلة'],papers:['file','الامتحانات'],mock:['test','محاكاة الفاينل'],wrong:['retry','أخطائي'],saved:['bookmark','المحفوظات'],notes:['layers','المراجعة']}
@@ -291,11 +297,10 @@ function notesPage(){
  main.innerHTML=intro('مراجعة سريعة','أهم القواعد والأفكار اللي هتحتاجها وإنت بتحل.')+'<div class="notes">'+Object.entries(notes).map(([l,[t,...p]])=>'<details class="card"><summary><b dir="ltr">L'+l+'</b>'+t+icon('down')+'</summary><div>'+p.map(s=>s.includes('\n')?'<pre dir="ltr">'+s+'</pre>':'<p>'+s+'</p>').join('')+'<div class="flex">'+button('lesson:'+l,'حل أسئلة المحاضرة','soft','book')+(l==='3'?button('compare','جرّب الزيارة والمسار','primary','target'):'')+(l==='7'?button('logic','تدريب CNF وResolution','primary','pen'):'')+'</div>'+'</div></details>').join('')+'<section class="card material"><h3>المصادر الأصلية</h3><p>الخامسة (CSP) مستبعدة. أسئلة CNF وResolution ضمن المحاضرة السابعة. ملف المراجعة فيه 47 سؤال اختياري بأرقامه الأصلية من غير 19–21. صور يونيو بتعرض 40 سؤال اختياري وسؤالين مقالي من الصفحات المتاحة.</p><p>نسخة يونيو 2024 في الأرشيف فيها نسختين من الصفحة التانية، وبتنتقل للسؤال 38 من غير الصفحة اللي فيها الرسم. الأسئلة من 38 إلى 50 تدريبات معاد بناؤها على رسم علوم، ومستبعدة من المحاكاة. أسئلة التوسّع القديمة متعلّمة ومستبعدة برضه.</p><p>بعض الصياغات مختصرة. لو السؤال متكرر، افتح اسم المصدر عشان تعرف أماكن ظهوره. ترتيب الاختيارات ممكن يختلف بين النسخ.</p><div class="flex">'+resources.map(([t,id,f])=>'<a rel="noopener noreferrer" target="_blank" href="https://drive.google.com/'+(f?'file/d/'+id+'/view':'drive/folders/'+id)+'">'+t+'</a>').join('')+'</div></section></div>'
 }
 function openAbout(){
- const done=Object.keys(st.results).length,ok=Object.values(st.results).filter(r=>r.ok).length
- modal('عن مِران · عمر','<div class="about-card"><div class="about-emblem">'+omarLogo(68)+'</div><div><h3>تطوير وتصميم عمر</h3><p class="muted">نسأل الله أن يكون العمل ده نافعًا لكل طلاب الذكاء الاصطناعي في جامعة بني سويف</p></div><div class="about-dua"><small>دعوة جميلة</small><span id="modalDua">'+esc(duas[duaIdx])+'</span></div><div class="about-grid">'+button('nextdua','دعوة تانية','soft')+button('copylink','نسخ رابط الموقع','outline','share')+'</div><div class="about-section"><h4>تقدّمك وبياناتك ('+done+' محلول · '+ok+' صح)</h4><div class="flex">'+button('export','تصدير نسخة احتياطية','outline','download')+button('import','استيراد نسخة','outline','upload')+button('resetall','تصفير التقدّم','danger')+'</div><input id="importFile" type="file" accept="application/json" hidden></div><div class="muted"><a href="https://github.com/Omar3bs2" target="_blank" rel="noopener noreferrer" style="color:var(--brand);font-weight:600">GitHub · @Omar3bs2</a></div></div>')
+ modal('عن مِران · عمر','<div class="about-card"><div class="about-emblem">'+omarLogo(68)+'</div><div><h3>تطوير وتصميم عمر</h3><p class="muted">نسأل الله أن يكون العمل ده نافعًا ومُعينًا لكم جميعًا</p></div><div class="about-dua"><small>دعوة جميلة ('+(duaIdx+1)+' / '+duas.length+')</small><span id="modalDua">'+esc(duas[duaIdx])+'</span></div><div class="about-grid">'+button('nextdua','دعوة تانية','soft')+button('copylink','نسخ رابط الموقع','outline','share')+'</div></div>')
 }
 function footerHtml(){
- return '<footer class="dua-footer"><div class="dua-top"><div class="brand-sig"><div class="omar-mark">'+omarLogo(40)+'</div><div><strong>مِران · تطوير وتصميم عمر</strong><span>بنك أسئلة الذكاء الاصطناعي · <a href="https://github.com/Omar3bs2" target="_blank" rel="noopener noreferrer">@Omar3bs2</a></span></div></div><button type="button" class="tr-btn" data-action="about">عن المبادرة والنسخ الاحتياطي</button></div><button type="button" class="dua-pill" data-action="cycledua" title="اضغط لتغيير الدعوة"><span class="dua-ic" aria-hidden="true">🤲</span><span class="dua-txt" id="footerDua">'+esc(duas[duaIdx])+'</span><span class="dua-tag">دعوة · اضغط للتغيير</span></button><div class="dua-bottom"><span>التقدّم والترجمات بتتحفظ تلقائيًا على المتصفح ده</span><div class="dua-actions"><span>اختصارات: Enter · A–E · T ترجمة · B حفظ</span></div></div></footer>'
+ return '<footer class="dua-footer"><div class="dua-top"><div class="brand-sig"><div class="omar-mark">'+omarLogo(40)+'</div><div><strong>مِران · تطوير وتصميم عمر</strong><span>بنك أسئلة الذكاء الاصطناعي</span></div></div><button type="button" class="tr-btn" data-action="about">عن المبادرة</button></div><button type="button" class="dua-pill" data-action="cycledua" title="اضغط لتغيير الدعوة"><span class="dua-ic" aria-hidden="true">🤲</span><span class="dua-txt" id="footerDua">'+esc(duas[duaIdx])+'</span><span class="dua-tag" id="footerDuaTag">دعوة '+(duaIdx+1)+'/'+duas.length+' · اضغط للتغيير</span></button><div class="dua-bottom"><span>التقدّم والترجمات بتتحفظ تلقائيًا على المتصفح ده</span><div class="dua-actions"><span>اختصارات: Enter · A–E · T ترجمة · B حفظ</span></div></div></footer>'
 }
 function render(top=false){
  navBar()
@@ -346,18 +351,6 @@ function submit(){
 }
 document.addEventListener('change',e=>{
  if(['l','source'].includes(e.target.id))filterChange({[e.target.id]:e.target.value,...(e.target.id==='l'&&st.p.status==='logic'?{status:''}:{})})
- if(e.target.id==='importFile'&&e.target.files?.[0]){
-  const reader=new FileReader()
-  reader.onload=()=>{
-   try{
-    const data=JSON.parse(String(reader.result||''))
-    if(!data||typeof data!=='object'||!data.results)throw new Error('bad')
-    st={p:defaults(),results:{},marks:{},dark:st.dark,mock:null,history:[],...data}
-    save();dlg.close();revPage='';prepare();render(true);toast('تم استيراد التقدّم بنجاح')
-   }catch{toast('الملف غير صالح')}
-  }
-  reader.readAsText(e.target.files[0])
- }
 })
 document.addEventListener('input',e=>{
  if(e.target.id!=='draft')return
@@ -375,17 +368,17 @@ function act(raw){
  case 'translate':toggleTranslate();break
  case 'retrytr':trErr='';trOpen=false;toggleTranslate();break
  case 'about':openAbout();break
- case 'cycledua':duaIdx=(duaIdx+1)%duas.length;$('#footerDua')&&($('#footerDua').textContent=duas[duaIdx]);break
- case 'nextdua':duaIdx=(duaIdx+1)%duas.length;$('#modalDua')&&($('#modalDua').textContent=duas[duaIdx]);$('#footerDua')&&($('#footerDua').textContent=duas[duaIdx]);break
- case 'copylink':navigator.clipboard?.writeText(location.origin+location.pathname).then(()=>toast('اتنسخ رابط الموقع')).catch(()=>toast('انسخ الرابط من شريط العنوان'));break
- case 'export':{
-  const blob=new Blob([JSON.stringify(st,null,2)],{type:'application/json'})
-  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='miran-ai-progress.json';a.click();URL.revokeObjectURL(a.href)
-  toast('تم تنزيل نسخة التقدّم');break
+ case 'cycledua':
+ case 'nextdua':{
+  duaIdx=(duaIdx+1)%duas.length
+  const label='دعوة '+(duaIdx+1)+'/'+duas.length+' · اضغط للتغيير'
+  if($('#footerDua'))$('#footerDua').textContent=duas[duaIdx]
+  if($('#footerDuaTag'))$('#footerDuaTag').textContent=label
+  if($('#modalDua'))$('#modalDua').textContent=duas[duaIdx]
+  const ms=$('.about-dua small');if(ms)ms.textContent='دعوة جميلة ('+(duaIdx+1)+' / '+duas.length+')'
+  break
  }
- case 'import':$('#importFile')?.click();break
- case 'resetall':modal('تأكيد تصفير التقدّم','<p>هتمسح كل إجاباتك والمحفوظات وسجل المحاولات من المتصفح ده. يفضل تاخد نسخة احتياطية الأول.</p><div class="flex">'+button('confirmreset','نعم، صفّر التقدّم','danger')+button('close','إلغاء','outline')+'</div>');break
- case 'confirmreset':st={p:defaults(),results:{},marks:{},dark:st.dark,mock:null,history:[]};save();dlg.close();revPage='';prepare(true);resetView();render(true);toast('تم تصفير التقدّم');break
+ case 'copylink':navigator.clipboard?.writeText(location.origin+location.pathname).then(()=>toast('اتنسخ رابط الموقع')).catch(()=>toast('انسخ الرابط من شريط العنوان'));break
  case 'clearhist':st.history=[];save();render();toast('اتمسح سجل المحاولات');break
  case 'paperSet':st.p={...defaults(),source:value};save();location.hash='practice';break
  case 'home':location.hash='practice';break

@@ -199,9 +199,6 @@ dialog:has(.fig){width:min(96vw,1080px)}dialog .graph{width:100%;min-width:640px
 .about-dua{background:var(--brandwash);border:1px solid #8d74ea40;border-radius:15px;padding:15px 18px;line-height:1.95;font-size:.96rem;color:var(--ink)}
 .about-dua small{display:block;color:var(--brand);font-weight:700;margin-bottom:4px;font-size:.78rem}
 .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:4px}
-.about-section{border-top:1px solid var(--border);padding-top:14px;margin-top:4px;text-align:right}
-.about-section h4{margin-bottom:10px;font-size:.92rem;color:var(--muted)}
-.danger{color:var(--error);border:1px solid #e05d7655}.danger:hover{background:var(--bad)}
 .hist-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}
 @media(max-width:620px){
  .dua-footer{padding:17px 16px;gap:11px;margin:20px 0 26px}
