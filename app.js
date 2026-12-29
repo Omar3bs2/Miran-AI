@@ -44,48 +44,68 @@ const duas=[
 ]
 const nav={practice:['book','بنك الأسئلة'],papers:['file','الامتحانات'],mock:['test','محاكاة الفاينل'],wrong:['retry','أخطائي'],saved:['bookmark','المحفوظات'],notes:['layers','الشرح']}
 const defaults=()=>({type:'all',l:'',source:'',status:'',query:'',pos:0,mix:false})
-let st={p:defaults(),results:{},marks:{},dark:false,mock:null,history:[]},blocked=false,trCache={}
+let st={p:defaults(),results:{},marks:{},dark:false,mock:null,history:[],lang:'ar'},blocked=false,trCache={}
 try{Object.assign(st,JSON.parse(localStorage.getItem(key)||'{}'))}catch{blocked=true}
 try{trCache=JSON.parse(localStorage.getItem(trKey)||'{}')||{}}catch{trCache={}}
-let page,queue=[],at=0,selection=null,showSolution=false,reviewIndex=-1,toastTimer,revisionSet=[],revPage='',trOpen=false,trBusy=false,trErr='',duaIdx=0,notesMode='guide',guideL=1,pageTr=false,pageTrBusy=false,pageTrCache={},pageTrRun=0
-const origText=new WeakMap(),trPageKey='miran-ai-ptr-v1'
-try{pageTrCache=JSON.parse(localStorage.getItem(trPageKey)||'{}')||{}}catch{pageTrCache={}}
-function savePageTr(){try{localStorage.setItem(trPageKey,JSON.stringify(pageTrCache))}catch{}}
+let page,queue=[],at=0,selection=null,showSolution=false,reviewIndex=-1,toastTimer,revisionSet=[],revPage='',trOpen=false,trBusy=false,trErr='',duaIdx=0,notesMode='guide',guideL=1,enBusy=false,enCache={},enRun=0
+const origText=new WeakMap(),origAttr=new WeakMap(),enKey='miran-ai-en-v1',origTitle=document.title
+const isEn=()=>st.lang==='en'
+try{enCache=JSON.parse(localStorage.getItem(enKey)||'{}')||{}}catch{enCache={}}
+function saveEn(){try{localStorage.setItem(enKey,JSON.stringify(enCache))}catch{}}
 function updatePageTrBtn(){
  const b=$('#trPageBtn');if(!b)return
- b.classList.toggle('active',pageTr)
- b.setAttribute('aria-pressed',String(pageTr))
- b.disabled=pageTrBusy
- b.innerHTML=(pageTrBusy?'<svg class="spin" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="'+paths.loader+'"/></svg>':'<span>'+icon('globe',16)+'</span>')+(pageTrBusy?'جاري…':pageTr?'عربي':'ترجمة')
+ b.classList.toggle('active',isEn())
+ b.setAttribute('aria-pressed',String(isEn()))
+ b.disabled=enBusy
+ b.title=isEn()?'التبديل إلى العربية':'Switch whole page to English'
+ b.setAttribute('aria-label',b.title)
+ b.innerHTML=(enBusy?'<svg class="spin" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="'+paths.loader+'"/></svg>':icon('globe',16))+(enBusy?'…':isEn()?'عربي':'EN')
 }
-function isTranslatableText(str){
- const s=str.trim()
- if(s.length<3)return false
- const lat=(s.match(/[A-Za-z]/g)||[]).length
- const ar=(s.match(/[\u0600-\u06FF]/g)||[]).length
- if(lat<3||ar>=lat)return false
- // Skip pure formulas/complexity tokens like O(bd) or L1, L2
- if(/^(?:O\([^)]+\)|L\d+|Q\d+|[A-Z]\d*)$/.test(s))return false
- return true
+function hasArabic(s){return /[\u0600-\u06FF]/.test(s||'')}
+function applyDictOrCache(raw){
+ const hit=mapDynamicArEn(raw)
+ if(hit!=null)return hit
+ const t=raw.trim()
+ if(enCache[t])return raw.replace(t,enCache[t])
+ return null
 }
-function collectPageTextNodes(){
- const nodes=[],skip='svg,script,style,textarea,input,select,option,code,.tr-box,.tr-opt,.tr-btn,.dua-footer,.loc,.answer b,.sec-num,.qinside h2,.answers,.model,.topic,.source bdi'
- const walk=document.createTreeWalker(main,NodeFilter.SHOW_TEXT,{
+function applyEnglishAttrs(root){
+ root.querySelectorAll('[placeholder],[title],[aria-label]').forEach(el=>{
+  if(el.id==='trPageBtn'||el.closest('.tr-box,.tr-opt'))return
+  for(const attr of ['placeholder','title','aria-label']){
+   const cur=el.getAttribute(attr);if(!cur)continue
+   let map=origAttr.get(el);if(!map){map={};origAttr.set(el,map)}
+   if(!(attr in map))map[attr]=cur
+   const src=map[attr]
+   if(isEn()){
+    const tr=hasArabic(src)?applyDictOrCache(src):null
+    if(tr!=null)el.setAttribute(attr,tr)
+   }else{
+    el.setAttribute(attr,src)
+   }
+  }
+ })
+}
+function collectArNodes(root){
+ const nodes=[],skip='svg,script,style,textarea,#trPageBtn,.tr-box,.tr-opt,.qinside h2,.answers,.model,.sec-num'
+ const walk=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{
   acceptNode(n){
    if(!n.nodeValue||!n.parentElement)return NodeFilter.FILTER_REJECT
    if(n.parentElement.closest(skip))return NodeFilter.FILTER_REJECT
-   return isTranslatableText(origText.get(n)??n.nodeValue)?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT
+   const src=origText.get(n)??n.nodeValue
+   return hasArabic(src)?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT
   }
  })
  let cur;while((cur=walk.nextNode()))nodes.push(cur)
  return nodes
 }
-function restorePageTexts(){
- const walk=document.createTreeWalker(main,NodeFilter.SHOW_TEXT)
+function restoreAllArabic(root=document.body){
+ const walk=document.createTreeWalker(root,NodeFilter.SHOW_TEXT)
  let n;while((n=walk.nextNode())){if(origText.has(n))n.nodeValue=origText.get(n)}
+ applyEnglishAttrs(root)
 }
-async function translateBatchStrings(list){
- const uniq=[...new Set(list.filter(s=>!pageTrCache[s]))]
+async function translateBatchArEn(list){
+ const uniq=[...new Set(list.filter(s=>s&&!enCache[s]&&mapDynamicArEn(s)==null))]
  if(!uniq.length)return
  const sep='\n@@@\n',batches=[]
  let cur=[],len=0
@@ -95,134 +115,111 @@ async function translateBatchStrings(list){
  }
  if(cur.length)batches.push(cur)
  for(const b of batches){
-  const joined=b.join(sep)
   try{
-   const out=await translateText(joined)
+   const out=await translateText(b.join(sep),'ar','en')
    const parts=out.split(/\s*@+\s*/).map(x=>x.trim())
-   if(parts.length===b.length){b.forEach((src,i)=>{if(parts[i])pageTrCache[src]=parts[i]})}
+   if(parts.length===b.length){b.forEach((src,i)=>{if(parts[i])enCache[src]=parts[i]})}
    else{
-    await Promise.all(b.map(async src=>{try{const o=await translateText(src);if(o)pageTrCache[src]=o}catch{}}))
+    await Promise.all(b.map(async src=>{try{const o=await translateText(src,'ar','en');if(o)enCache[src]=o}catch{}}))
    }
   }catch{}
  }
- savePageTr()
+ saveEn()
 }
-async function applyPageTranslate(){
- const runId=++pageTrRun
- if(!pageTr){restorePageTexts();updatePageTrBtn();return}
- const q=current()
- pageTrBusy=true;updatePageTrBtn()
+async function applySiteLang(root=document.body){
+ const runId=++enRun
+ document.documentElement.lang=isEn()?'en':'ar'
+ document.documentElement.dir=isEn()?'ltr':'rtl'
+ document.title=isEn()?(UI_AR_EN[origTitle]||'Miran | AI Final Practice'):origTitle
+ updatePageTrBtn()
+ if(!isEn()){restoreAllArabic(root);return}
+ // Pass 1: Instant UI dictionary + cached translations
+ const nodes=collectArNodes(root),missing=[]
+ for(const n of nodes){
+  if(!origText.has(n))origText.set(n,n.nodeValue)
+  const src=origText.get(n)
+  const hit=applyDictOrCache(src)
+  if(hit!=null)n.nodeValue=hit
+  else missing.push(src.trim())
+ }
+ applyEnglishAttrs(root)
+ if(!missing.length)return
+ // Pass 2: Translate remaining Arabic sentences (explanations, lecture guides, duas, paper notes)
+ enBusy=true;updatePageTrBtn()
  try{
-  // 1. Ensure current question + options + essay model are translated if on a question view
-  if(q&&$('#question')){
-   const needQ=!trCache[q.id]?.q
-   const needModel=!!(q.model&&!trCache[q.id]?.model&&(showSolution||isReview()))
-   if(needQ||needModel){
-    const parts=needQ?[q.q,...q.o]:[]
-    if(needQ){
-     const sep='\n@@@\n',joined=parts.join(sep)
-     let lines
-     if(joined.length<=450){
-      try{lines=(await translateText(joined)).split(/\s*@+\s*/).map(s=>s.trim())}catch{}
-     }
-     if(!lines||lines.length!==parts.length){
-      lines=await Promise.all(parts.map(t=>translateText(t)))
-     }
-     trCache[q.id]={...(trCache[q.id]||{}),q:lines[0],o:lines.slice(1)}
-    }
-    if(needModel){
-     const mTr=await translateText(q.model)
-     trCache[q.id]={...(trCache[q.id]||{}),model:mTr}
-    }
-    saveTr()
-    if(runId!==pageTrRun||!pageTr)return
-    trOpen=true;trErr='';trBusy=false
-   }else{
-    trOpen=true;trErr='';trBusy=false
-   }
+  await translateBatchArEn(missing)
+  if(runId!==enRun||!isEn())return
+  for(const n of collectArNodes(root)){
+   const src=origText.get(n)??n.nodeValue
+   if(!origText.has(n))origText.set(n,src)
+   const hit=applyDictOrCache(src)
+   if(hit!=null)n.nodeValue=hit
   }
-  // 2. Also translate visible English text nodes across the rest of #main
-  const nodes=collectPageTextNodes()
-  const strs=nodes.map(n=>{
-   const raw=origText.get(n)??n.nodeValue
-   if(!origText.has(n))origText.set(n,raw)
-   return raw.trim()
-  })
-  await translateBatchStrings(strs)
-  if(runId!==pageTrRun||!pageTr)return
-  if(q&&$('#question'))renderRaw()
-  // Re-collect after renderRaw if question card re-rendered
-  const finalNodes=collectPageTextNodes()
-  for(const n of finalNodes){
-   const raw=origText.get(n)??n.nodeValue
-   if(!origText.has(n))origText.set(n,raw)
-   const hit=pageTrCache[raw.trim()]
-   if(hit)n.nodeValue=raw.replace(raw.trim(),hit)
-  }
- }catch{
-  if(runId===pageTrRun)toast('تعذّرت ترجمة بعض الأجزاء — تأكد من الإنترنت')
- }finally{
-  if(runId===pageTrRun){pageTrBusy=false;updatePageTrBtn()}
+  applyEnglishAttrs(root)
+ }catch{}finally{
+  if(runId===enRun){enBusy=false;updatePageTrBtn()}
  }
 }
 async function togglePageTranslate(){
- pageTr=!pageTr
- if(!pageTr){
-  pageTrRun++
-  pageTrBusy=false
-  trOpen=false;trErr=''
-  restorePageTexts()
-  renderRaw()
+ st.lang=isEn()?'ar':'en'
+ save()
+ enRun++;enBusy=false
+ renderRaw()
+ if(!isEn()){
+  document.documentElement.lang='ar'
+  document.documentElement.dir='rtl'
+  document.title=origTitle
+  restoreAllArabic(document.body)
   updatePageTrBtn()
-  toast('تم الرجوع للنص الأصلي')
+  toast('تم الرجوع للعربية')
   return
  }
- toast('جاري ترجمة الصفحة للعربي…')
- await applyPageTranslate()
+ toast('Switching page to English…')
+ await applySiteLang(document.body)
 }
 function saveTr(){try{localStorage.setItem(trKey,JSON.stringify(trCache))}catch{}}
 async function fetchWithTimeout(url,ms=6500){
  const ctl=new AbortController(),t=setTimeout(()=>ctl.abort(),ms)
  try{return await fetch(url,{signal:ctl.signal})}finally{clearTimeout(t)}
 }
-async function translateGoogle(text){
- const r=await fetchWithTimeout('https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl=ar&dt=t&q='+encodeURIComponent(text))
+async function translateGoogle(text,sl='en',tl='ar'){
+ const r=await fetchWithTimeout('https://translate.googleapis.com/translate_a/single?client=gtx&sl='+sl+'&tl='+tl+'&dt=t&q='+encodeURIComponent(text))
  if(!r.ok)throw new Error('HTTP '+r.status)
  const d=await r.json()
  return (d?.[0]||[]).map(x=>x?.[0]||'').join('')
 }
-async function translateMyMemory(text){
- const r=await fetchWithTimeout('https://api.mymemory.translated.net/get?langpair=en|ar&q='+encodeURIComponent(text))
+async function translateMyMemory(text,sl='en',tl='ar'){
+ const r=await fetchWithTimeout('https://api.mymemory.translated.net/get?langpair='+sl+'|'+tl+'&q='+encodeURIComponent(text))
  if(!r.ok)throw new Error('HTTP '+r.status)
  const d=await r.json()
  const out=d?.responseData?.translatedText
  if(Number(d?.responseStatus)!==200||!out||/MYMEMORY WARNING|QUERY LENGTH LIMIT/i.test(out))throw new Error('limit')
  return out
 }
-async function translateText(text){
+async function translateText(text,sl='en',tl='ar'){
  if(!text.trim())return ''
  if(text.length>450){
-  try{const a=await translateGoogle(text);if(a.trim())return a}catch{}
+  try{const a=await translateGoogle(text,sl,tl);if(a.trim())return a}catch{}
   const chunks=text.match(/.{1,420}(?:\s|$)/g)||[text]
-  return (await Promise.all(chunks.map(c=>translateMyMemory(c.trim())))).join(' ')
+  return (await Promise.all(chunks.map(c=>translateMyMemory(c.trim(),sl,tl)))).join(' ')
  }
- try{const a=await translateMyMemory(text);if(a.trim())return a}catch{}
- return translateGoogle(text)
+ try{const a=await translateMyMemory(text,sl,tl);if(a.trim())return a}catch{}
+ return translateGoogle(text,sl,tl)
 }
 async function toggleTranslate(){
  const q=current();if(!q||trBusy)return
- if(trOpen){if(pageTr){togglePageTranslate();return}trOpen=false;trErr='';renderRaw();return}
- if(trCache[q.id]?.q){trOpen=true;trErr='';renderRaw();return}
- trBusy=true;trErr='';trOpen=true;renderRaw()
+ if(trOpen){trOpen=false;trErr='';render();return}
+ if(trCache[q.id]?.q){trOpen=true;trErr='';render();return}
+ trBusy=true;trErr='';trOpen=true;render()
  const sep='\n@@@\n',parts=[q.q,...q.o],joined=parts.join(sep)
  try{
   let lines
   if(joined.length<=450){
-   const out=await translateText(joined)
+   const out=await translateText(joined,'en','ar')
    lines=out.split(/\s*@+\s*/).map(s=>s.trim())
   }
   if(!lines||lines.length!==parts.length){
-   lines=await Promise.all(parts.map(t=>translateText(t)))
+   lines=await Promise.all(parts.map(t=>translateText(t,'en','ar')))
   }
   if(current()?.id===q.id){
    trCache[q.id]={...(trCache[q.id]||{}),q:lines[0],o:lines.slice(1)}
@@ -232,7 +229,7 @@ async function toggleTranslate(){
   if(current()?.id===q.id)trErr='تعذّرت الترجمة حاليًا. تأكد من اتصالك بالإنترنت وجرّب تاني.'
  }finally{
   trBusy=false
-  if(current()?.id===q.id)renderRaw()
+  if(current()?.id===q.id)render()
  }
 }
 const count=q=>q.o.length>0
@@ -240,13 +237,13 @@ const totalMC=QUESTIONS.filter(count).length
 const pick=a=>a[Math.floor(Math.random()*a.length)]
 const shuffled=items=>{let a=[...items];for(let i=a.length-1;i;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 function save(){try{localStorage.setItem(key,JSON.stringify(st))}catch{blocked=true}}
-function toast(t){$('#toast').textContent=t;$('#toast').classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('#toast').classList.remove('show'),2300)}
+function toast(t){$('#toast').textContent=(isEn()&&mapDynamicArEn(t))||t;$('#toast').classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('#toast').classList.remove('show'),2300)}
 function navBar(){
  document.documentElement.dataset.theme=st.dark?'dark':'light'
  $('#theme').innerHTML=icon(st.dark?'sun':'moon')
  $('#nav').innerHTML=Object.entries(nav).map(([k,[i,t]])=>'<a href="#'+k+'" '+(page===k?'aria-current="page"':'')+'>'+icon(i,19)+t+'</a>').join('')
 }
-$('#theme').onclick=()=>{st.dark=!st.dark;save();navBar()}
+$('#theme').onclick=()=>{st.dark=!st.dark;save();navBar();if(isEn())applySiteLang(document.querySelector('header'))}
 $('#trPageBtn')?.addEventListener('click',()=>togglePageTranslate())
 dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()})
 function button(action,label,cls='',symbol='',attr=''){
@@ -258,6 +255,7 @@ function select(name,aria,options,value){
 function modal(title,body){
  dlg.innerHTML='<div class="row modalhead"><b>'+title+'</b>'+button('close','','square','close','aria-label="إغلاق"')+'</div>'+body
  if(!dlg.open)dlg.showModal()
+ if(isEn())applySiteLang(dlg)
 }
 function intro(title,caption){
  return '<section class="hero"><div><h1>'+title+'</h1><div class="caption">'+caption+'</div></div><img src="mascot.svg" alt=""></section>'
@@ -457,9 +455,9 @@ function renderRaw(top=false){
 }
 function render(top=false){
  renderRaw(top)
- if(pageTr)applyPageTranslate()
+ if(isEn())applySiteLang(document.body)
 }
-function resetView(){selection=null;showSolution=false;trOpen=pageTr;trBusy=false;trErr=''}
+function resetView(){selection=null;showSolution=false;trOpen=false;trBusy=false;trErr=''}
 function route(){
  page=location.hash.slice(1)
  if(page==='noha'){
@@ -519,8 +517,10 @@ function act(raw){
  case 'retrytr':trErr='';trOpen=false;toggleTranslate();break
  case 'cycledua':{
   duaIdx=(duaIdx+1)%duas.length
-  if($('#footerDua'))$('#footerDua').textContent=duas[duaIdx]
-  if($('#footerDuaTag'))$('#footerDuaTag').textContent='دعوة '+(duaIdx+1)+'/'+duas.length+' · اضغط للتغيير'
+  const tag='دعوة '+(duaIdx+1)+'/'+duas.length+' · اضغط للتغيير'
+  if($('#footerDua')){$('#footerDua').textContent=duas[duaIdx];if($('#footerDua').firstChild)origText.set($('#footerDua').firstChild,duas[duaIdx])}
+  if($('#footerDuaTag')){$('#footerDuaTag').textContent=tag;if($('#footerDuaTag').firstChild)origText.set($('#footerDuaTag').firstChild,tag)}
+  if(isEn())applySiteLang($('.dua-footer')||document.body)
   break
  }
  case 'clearhist':st.history=[];save();render();toast('اتمسح سجل المحاولات');break

@@ -244,3 +244,28 @@ dialog:has(.fig){width:min(96vw,1080px)}dialog .graph{width:100%;min-width:640px
  .guide-table th,.guide-table td{padding:8px 9px}
  .guide-foot{padding:14px 17px}
 }
+
+/* Native LTR English mode mirroring */
+html[dir=ltr] .hero img{left:auto;right:2.5%}
+html[dir=ltr] .caption span+span{border-right:0;border-left:1px solid #9084ba50;padding-right:0;padding-left:19px}
+html[dir=ltr] .select svg{left:auto;right:12px}
+html[dir=ltr] select{padding-left:12px;padding-right:34px}
+html[dir=ltr] .toggle{margin-right:0;margin-left:auto}
+html[dir=ltr] .toggle i{margin-left:0;margin-right:auto}
+html[dir=ltr] .toggle.on i{transform:translateX(16px)}
+html[dir=ltr] .source bdi{margin-right:0;margin-left:4px}
+html[dir=ltr] .qfooter>:first-child{margin-left:0;margin-right:auto}
+html[dir=ltr] .notes summary svg{margin-right:0;margin-left:auto}
+html[dir=ltr] .guide-tldr{border-right:0;border-left:4px solid var(--brand)}
+html[dir=ltr] .guide-list,html[dir=ltr] .guide-traps ul{padding:0 0 0 20px}
+html[dir=ltr] .guide-table,html[dir=ltr] .paperrow,html[dir=ltr] .dua-pill{text-align:left}
+html[dir=ltr] .paperinfo{text-align:right}
+html[dir=ltr] .papergo{transform:rotate(-90deg)}
+html[dir=ltr] .mapping h4{text-align:left}
+html[dir=ltr] .loc.fav:before{right:auto;left:3px}
+html[dir=ltr] dialog>.outline{margin-right:0;margin-left:10px}
+html[dir=ltr] .guide-foot>:first-child{margin-right:0}
+html[dir=ltr] .tr-box{text-align:right}
+@media(max-width:1020px){html[dir=ltr] .hero img{right:-2%;left:auto}}
+@media(max-width:850px){html[dir=ltr] .hero img{right:-5%;left:auto}html[dir=ltr] .caption span+span{padding-left:10px}}
+@media(max-width:620px){html[dir=ltr] .hero img{right:-22px;left:auto}html[dir=ltr] .caption span+span{padding-left:7px}html[dir=ltr] .select select{padding-left:7px;padding-right:26px}html[dir=ltr] .select svg{right:6px;left:auto}html[dir=ltr] .dua-pill .dua-tag{margin-right:0;margin-left:auto}}
