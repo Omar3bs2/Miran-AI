@@ -674,25 +674,6 @@ const QUESTIONS = [
   "x": "كل رسالة بتتصنف لوحدها من غير تأثير على اللي بعدها، فالموقف مستقل."
  },
  {
-  "id": "bs7",
-  "l": 2,
-  "q": "Which of the following search algorithms is an example of uninformed search?",
-  "o": [
-   "A* search",
-   "Best-First Search",
-   "Depth-First Search",
-   "Greedy Best-First Search"
-  ],
-  "a": 2,
-  "r": {
-   "bs": 7,
-   "jun": 3
-  },
-  "g": "",
-  "w": "",
-  "x": "الـ DFS بيعتمد على العمق من غير أي تخمين للهدف."
- },
- {
   "id": "2.2",
   "l": 2,
   "q": "Which data structure is used to implement Depth-First search?",
@@ -1583,7 +1564,9 @@ const QUESTIONS = [
    "rev": "L2 · Q1 · p.11",
    "apr": 7,
    "jan": 18,
-   "p1": 7
+   "p1": 7,
+   "bs": 7,
+   "jun": 3
   },
   "g": "",
   "w": "",
@@ -3051,7 +3034,8 @@ const QUESTIONS = [
   "a": 1,
   "r": {
    "practice": 20,
-   "rev": "L2 · Q24 · p.14"
+   "rev": "L2 · Q24 · p.14",
+   "blind": 20
   },
   "g": "",
   "w": "",
@@ -5715,24 +5699,6 @@ const QUESTIONS = [
   "x": "التعميق التكراري بيجمع وقت البحث بالعرض تقريبًا مع ذاكرة متناسبة مع العمق."
  },
  {
-  "id": "blind20",
-  "l": 2,
-  "q": "Uniform-cost search behaves exactly like breadth-first search when:",
-  "o": [
-   "All step costs are equal",
-   "All step costs are zero",
-   "The goal is at depth 1",
-   "The graph is a tree"
-  ],
-  "a": 0,
-  "r": {
-   "blind": 20
-  },
-  "g": "",
-  "w": "",
-  "x": "التكلفة الموجبة الثابتة بتخلي g متناسبة مع العمق، مع نفس فك التعادل."
- },
- {
   "id": "blind30",
   "l": 2,
   "q": "In the graph S–A (1), S–B (5), S–C (15), A–G (10), B–G (5), C–G (5), BFS applies the goal test when a node is generated and expands children alphabetically. Which solution does it return?",
@@ -6556,7 +6522,7 @@ const QUESTIONS = [
    "rev": "L4 · Essay 4",
    "own": "L4 · Essay 4"
   },
-  "g": "",
+  "g": "e4",
   "w": "",
   "x": "بعد الفرع الأول α=3. لما الفرع الثاني يبدأ بـ 2، مهما كانت القيم الباقية مش هيخلّي MIN ترجع أكتر من 2.",
   "model": "MIN values: 3, 2, 2 → root = 3 (first move).\nPruned: 4 and 6 (after 2 ≤ α=3). In the third node 14, 5, 2 are all examined; nothing is pruned there.",
