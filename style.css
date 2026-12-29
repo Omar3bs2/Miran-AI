@@ -19,8 +19,7 @@ header{background:var(--paper);border-bottom:1px solid var(--border)}
 .hdr,.row,.hero{justify-content:space-between}
 .hdr{height:76px;gap:18px}
 .logo{font-weight:800;font-size:1.68rem;gap:9px;line-height:1}
-.tools{gap:14px}.avatar-btn{width:40px;height:40px;border-radius:13px;padding:0;overflow:hidden;transition:transform .16s,box-shadow .16s;box-shadow:0 2px 10px #6540dc38}.avatar-btn:hover{transform:translateY(-1px) scale(1.04);box-shadow:0 4px 14px #6540dc52}
-.tools #theme,.square{width:37px;height:37px;border-radius:11px;color:var(--muted)}
+.tools{gap:14px}.tools #theme,.square{width:37px;height:37px;border-radius:11px;color:var(--muted)}
 .tools #theme:hover,.square:hover{background:var(--brandwash);color:var(--brand)}
 nav{gap:6px;height:100%}nav a{padding:8px 15px;gap:8px;font-size:.94rem;white-space:nowrap;font-weight:600;border-radius:11px;color:var(--muted)}
 nav a[aria-current],.soft,.square.marked{background:var(--brandwash);color:var(--brand)}
@@ -174,37 +173,19 @@ dialog:has(.fig){width:min(96vw,1080px)}dialog .graph{width:100%;min-width:640px
 .spin{animation:miranSpin .8s linear infinite}
 @keyframes miranSpin{to{transform:rotate(360deg)}}
 
-/* Signature Omar footer & creative dua card */
-.dua-footer{display:grid;gap:14px;margin:26px 0 34px;padding:22px 26px;border-radius:20px;border:1px solid var(--border);background:linear-gradient(115deg,var(--paper) 0%,var(--brandwash) 100%);box-shadow:var(--shadow)}
-.dua-top{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
-.brand-sig{display:flex;align-items:center;gap:12px}
-.brand-sig .omar-mark{width:40px;height:40px;flex:none;border-radius:12px;overflow:hidden;box-shadow:0 3px 10px #6540dc30}
-.brand-sig strong{display:block;font-size:.96rem;line-height:1.4;color:var(--ink)}
-.brand-sig span{display:block;font-size:.8rem;color:var(--muted);line-height:1.4}
-.brand-sig a{color:var(--brand);font-weight:600}
-.brand-sig a:hover{text-decoration:underline}
-.dua-pill{display:flex;align-items:center;gap:11px;width:100%;justify-content:space-between;text-align:right;padding:12px 16px;border-radius:14px;background:var(--paper);border:1px solid #8d74ea35;color:var(--ink);font-size:.93rem;font-weight:500;line-height:1.75;transition:border-color .18s,background .18s}
+/* Dua footer */
+.dua-footer{display:grid;gap:12px;margin:26px 0 34px;padding:16px 20px;border-radius:20px;border:1px solid var(--border);background:linear-gradient(115deg,var(--paper) 0%,var(--brandwash) 100%);box-shadow:var(--shadow)}
+.dua-pill{display:flex;align-items:center;gap:11px;width:100%;justify-content:space-between;text-align:right;padding:13px 16px;border-radius:14px;background:var(--paper);border:1px solid #8d74ea35;color:var(--ink);font-size:.95rem;font-weight:500;line-height:1.75;transition:border-color .18s,background .18s}
 .dua-pill:hover{border-color:var(--brand);background:var(--wash)}
-.dua-pill .dua-ic{font-size:1.15rem;flex:none}
+.dua-pill .dua-ic{font-size:1.18rem;flex:none}
 .dua-pill .dua-txt{flex:1;min-width:0}
-.dua-pill .dua-tag{font-size:.73rem;color:var(--brand);background:var(--brandwash);padding:3px 9px;border-radius:999px;white-space:nowrap;flex:none;font-weight:600}
-.dua-bottom{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:.79rem;color:var(--muted)}
-.dua-actions{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
-.dua-actions button{font-size:.8rem;color:var(--brand);font-weight:600}
-.dua-actions button:hover{text-decoration:underline}
-
-/* About / Backup modal */
-.about-card{display:grid;gap:14px;text-align:center;padding-top:10px}
-.about-emblem{margin:0 auto;width:68px;height:68px;border-radius:20px;overflow:hidden;box-shadow:0 8px 24px #6540dc40}
-.about-dua{background:var(--brandwash);border:1px solid #8d74ea40;border-radius:15px;padding:15px 18px;line-height:1.95;font-size:.96rem;color:var(--ink)}
-.about-dua small{display:block;color:var(--brand);font-weight:700;margin-bottom:4px;font-size:.78rem}
-.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:4px}
+.dua-pill .dua-tag{font-size:.73rem;color:var(--brand);background:var(--brandwash);padding:3px 10px;border-radius:999px;white-space:nowrap;flex:none;font-weight:600}
+.dua-bottom{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:.79rem;color:var(--muted);padding-inline:4px}
 .hist-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}
 @media(max-width:620px){
- .dua-footer{padding:17px 16px;gap:11px;margin:20px 0 26px}
- .dua-pill{flex-wrap:wrap;padding:11px 13px;font-size:.86rem}
+ .dua-footer{padding:14px;gap:10px;margin:20px 0 26px}
+ .dua-pill{flex-wrap:wrap;padding:11px 13px;font-size:.87rem}
  .dua-pill .dua-tag{margin-right:auto}
- .about-grid{grid-template-columns:1fr}
  .tr-btn{font-size:.77rem;padding:4px 10px}
  .tr-box{font-size:.94rem;padding:10px 13px}
  .tr-opt{font-size:.81rem}
