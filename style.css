@@ -271,3 +271,18 @@ html[dir=ltr] .tr-box{text-align:right}
 @media(max-width:1020px){html[dir=ltr] .hero img{right:-2%;left:auto}}
 @media(max-width:850px){html[dir=ltr] .hero img{right:-5%;left:auto}html[dir=ltr] .caption span+span{padding-left:10px}}
 @media(max-width:620px){html[dir=ltr] .hero img{right:-22px;left:auto}html[dir=ltr] .caption span+span{padding-left:7px}html[dir=ltr] .select select{padding-left:7px;padding-right:26px}html[dir=ltr] .select svg{right:6px;left:auto}html[dir=ltr] .dua-pill .dua-tag{margin-right:0;margin-left:auto}}
+
+/* Brief non-blocking welcome dua toast */
+.welcome-dua{position:fixed;top:86px;left:50%;transform:translate(-50%,-14px) scale(.97);z-index:50;display:flex;align-items:center;gap:10px;width:max-content;max-width:min(92vw,540px);padding:12px 16px 15px;border-radius:16px;background:var(--paper);color:var(--ink);border:1px solid #8b72ec55;box-shadow:0 14px 36px #1e164026;opacity:0;pointer-events:none;overflow:hidden;transition:opacity .35s ease,transform .35s cubic-bezier(.22,1,.36,1);cursor:pointer;line-height:1.65;font-size:.92rem;font-weight:500}
+.welcome-dua.show{opacity:1;transform:translate(-50%,0) scale(1);pointer-events:auto}
+.welcome-dua strong{color:var(--brand);font-weight:800}
+.welcome-dua .wd-ic{font-size:1.2rem;flex:none}
+.welcome-dua .wd-txt{flex:1;min-width:0}
+.welcome-dua .wd-x{width:26px;height:26px;border-radius:8px;color:var(--muted);flex:none;display:grid;place-items:center;font-size:1.1rem;line-height:1}
+.welcome-dua .wd-x:hover{background:var(--brandwash);color:var(--brand)}
+.welcome-dua .wd-bar{position:absolute;bottom:0;right:0;left:0;height:3px;background:var(--wash)}
+.welcome-dua .wd-bar i{display:block;height:100%;width:100%;background:linear-gradient(90deg,var(--accent),#74e3c0);transform-origin:right;animation:wdShrink 4.8s linear forwards}
+html[dir=ltr] .welcome-dua .wd-bar i{transform-origin:left}
+.welcome-dua:hover .wd-bar i{animation-play-state:paused}
+@keyframes wdShrink{from{transform:scaleX(1)}to{transform:scaleX(0)}}
+@media(max-width:620px){.welcome-dua{top:12px;font-size:.84rem;padding:10px 13px 13px}}

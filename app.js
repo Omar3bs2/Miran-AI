@@ -585,6 +585,23 @@ document.addEventListener('keydown',e=>{
  if(e.key==='Enter'&&!e.target.closest('a,button'))act(isExam()||isReview()||showSolution?'next':'check')
 })
 route()
+;(function showWelcomeDua(){
+ try{if(sessionStorage.getItem('miran-wd-shown'))return;sessionStorage.setItem('miran-wd-shown','1')}catch{}
+ const el=document.createElement('div')
+ el.className='welcome-dua'
+ el.setAttribute('role','status')
+ const en=isEn()
+ el.setAttribute('dir',en?'ltr':'rtl')
+ el.innerHTML='<span class="wd-ic" aria-hidden="true">🤲</span><span class="wd-txt">'+(en?'If this site helped you, keep <strong>Omar</strong> in your prayers — wishing us all success 🤍':'لو الموقع فادك بحاجة، افتكر <strong>عمر</strong> بدعوة حلوة — ربنا يوفقنا جميعًا 🤍')+'</span><button type="button" class="wd-x" aria-label="'+(en?'Close':'إغلاق')+'">×</button><span class="wd-bar"><i></i></span>'
+ document.body.appendChild(el)
+ let timer,left=4800,started=0,closed=false
+ const hide=()=>{if(closed)return;closed=true;clearTimeout(timer);el.classList.remove('show');setTimeout(()=>el.remove(),380)}
+ const start=()=>{started=Date.now();timer=setTimeout(hide,left)}
+ el.addEventListener('click',hide)
+ el.addEventListener('mouseenter',()=>{clearTimeout(timer);left=Math.max(400,left-(Date.now()-started))})
+ el.addEventListener('mouseleave',()=>{if(!closed)start()})
+ setTimeout(()=>{el.classList.add('show');start()},280)
+})()
 
 function papersPage(){
  const exam=(id,[name,note])=>{
